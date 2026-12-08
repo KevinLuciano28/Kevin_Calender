@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kalender Siklus Menstruasi</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header class="brand">
+<svg width="44" height="44" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="var(--ac)"/><rect x="9" y="11" width="22" height="20" rx="3" fill="none" stroke="var(--card)" stroke-width="2"/><path d="M9 17h22M15 8v6M25 8v6" stroke="var(--card)" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="24" r="2.6" fill="var(--card)"/></svg>
+<div><h1>Kalender Siklus Menstruasi</h1>
+<p class="sub">Pencatatan dan prediksi siklus secara terstruktur</p></div>
+</header>
+
+<div class="grid">
+<div>
+<div class="card">
+<h2>Catat haid baru</h2>
+<label for="start">Tanggal mulai haid</label>
+<input type="date" id="start">
+<div class="row">
+<div><label for="cyc">Siklus biasa (hari)</label><input type="number" id="cyc" min="20" max="45" value="28"></div>
+<div><label for="per">Lama haid (hari)</label><input type="number" id="per" min="2" max="10" value="5"></div>
+</div>
+<button class="full" id="save">Simpan catatan</button>
+</div>
+<div class="card" style="margin-top:16px">
+<h2>Ringkasan</h2>
+<div class="stat" id="stat"></div>
+</div>
+<div class="card" style="margin-top:16px">
+<h2>Riwayat</h2>
+<ul id="hist"></ul>
+</div>
+</div>
+
+<div>
+<div class="card">
+<div class="cal-h">
+<button class="ghost" id="prev" aria-label="Bulan sebelumnya">‹</button>
+<h2 id="mt" style="margin:0"></h2>
+<button class="ghost" id="next" aria-label="Bulan berikutnya">›</button>
+</div>
+<div class="cal" id="cal"></div>
+<div class="leg">
+<span><i style="background:var(--per)"></i>Haid</span>
+<span><i style="background:var(--prd)"></i>Prediksi haid</span>
+<span><i style="background:var(--fer)"></i>Masa subur</span>
+<span><i style="outline:2px solid var(--ovu)"></i>Ovulasi</span>
+<span><i style="box-shadow:0 0 0 2px var(--tdy) inset"></i>Hari ini</span>
+</div>
+</div>
+<details class="card" open>
+<summary>Algoritma perhitungan</summary>
+<ol>
+<li style="display:list-item;border:0;padding:2px 0">Urutkan semua tanggal mulai haid yang tercatat.</li>
+<li style="display:list-item;border:0;padding:2px 0">Hitung selisih hari antar dua tanggal berurutan, lalu rata-ratakan. Jika belum ada dua catatan, pakai angka siklus yang kamu isi.</li>
+<li style="display:list-item;border:0;padding:2px 0">Haid berikutnya = tanggal mulai terakhir + rata-rata siklus.</li>
+<li style="display:list-item;border:0;padding:2px 0">Ovulasi = tanggal haid berikutnya − 14 hari.</li>
+<li style="display:list-item;border:0;padding:2px 0">Masa subur = 5 hari sebelum sampai 1 hari sesudah ovulasi.</li>
+</ol>
+</details>
+</div>
+</div>
+<p class="note">Ini hanya perkiraan berdasarkan pola yang kamu catat, bukan alat medis atau alat kontrasepsi. Untuk siklus yang sangat tidak teratur atau keluhan tertentu, konsultasikan dengan dokter. Data tersimpan hanya di browser perangkat ini.</p>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
